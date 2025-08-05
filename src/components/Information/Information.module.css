@@ -1,0 +1,61 @@
+.scoreBoard {
+	display: flex;
+	justify-content: space-around;
+	margin: 20px 0;
+	padding: 15px;
+	background: rgba(255, 255, 255, 0.5);
+	border-radius: 10px;
+	backdrop-filter: blur(5px);
+}
+
+.scoreItem {
+	text-align: center;
+}
+
+.scoreLabel {
+	font-weight: 600;
+	margin-bottom: 5px;
+	color: #333;
+}
+
+.scoreValue {
+	font-size: 1.5rem;
+	font-weight: bold;
+}
+
+.scoreX {
+	color: #e74c3c;
+}
+
+.scoreO {
+	color: #3498db;
+}
+
+.scoreDraw {
+	color: #95a5a6;
+}
+
+.gameStatus {
+	font-size: 1.4rem;
+	font-weight: 600;
+	margin-bottom: 30px;
+	min-height: 2rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 10px;
+	border-radius: 10px;
+	background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+	color: white;
+	box-shadow: 0 4px 15px rgba(240, 147, 251, 0.3);
+	transition: all 0.3s ease;
+}
+
+.gameStatus.winner {
+	background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+	animation: pulse 2s infinite;
+}
+
+.gameStatus.draw {
+	background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}

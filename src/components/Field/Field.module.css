@@ -1,0 +1,80 @@
+.gameBoard {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	grid-template-rows: repeat(3, 1fr);
+	gap: 10px;
+	margin: 30px auto;
+	width: 300px;
+	height: 300px;
+	padding: 15px;
+	background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+	border-radius: 15px;
+	box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.gameCell {
+	background: white;
+	border: none;
+	border-radius: 10px;
+	font-size: 3rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+	position: relative;
+	overflow: hidden;
+}
+
+.gameCell::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -100%;
+	width: 100%;
+	height: 100%;
+	background: linear-gradient(
+		90deg,
+		transparent,
+		rgba(255, 255, 255, 0.4),
+		transparent
+	);
+	transition: left 0.5s;
+}
+
+.gameCell:hover::before {
+	left: 100%;
+}
+
+.gameCell:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+	background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+}
+
+.gameCell:active {
+	transform: translateY(0);
+	transition: transform 0.1s;
+}
+
+.gameCell.x {
+	color: #e74c3c;
+	text-shadow: 2px 2px 4px rgba(231, 76, 60, 0.3);
+}
+
+.gameCell.o {
+	color: #3498db;
+	text-shadow: 2px 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+.gameCell:disabled {
+	cursor: not-allowed;
+	opacity: 0.8;
+}
+
+.gameCell.winning {
+	background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+	animation: glow 1s ease-in-out infinite alternate;
+}

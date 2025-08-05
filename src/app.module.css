@@ -1,0 +1,90 @@
+.gameContainer {
+	background: rgba(255, 255, 255, 0.95);
+	border-radius: 20px;
+	padding: 40px;
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+	backdrop-filter: blur(10px);
+	max-width: 500px;
+	width: 100%;
+	text-align: center;
+}
+
+.gameTitle {
+	font-size: 2.5rem;
+	color: #333;
+	margin-bottom: 10px;
+	font-weight: 700;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.gameSubtitle {
+	color: #666;
+	margin-bottom: 30px;
+	font-size: 1.1rem;
+}
+
+@keyframes pulse {
+	0% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+	100% {
+		transform: scale(1);
+	}
+}
+
+@keyframes glow {
+	from {
+		box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+	}
+	to {
+		box-shadow: 0 8px 25px rgba(255, 215, 0, 0.8);
+	}
+}
+
+.restartButton {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border: none;
+	padding: 15px 30px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	border-radius: 25px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+	margin-top: 20px;
+	min-width: 180px;
+}
+
+.restartButton:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+	background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.restartButton:active {
+	transform: translateY(0);
+	transition: transform 0.1s;
+}
+
+@media (max-width: 480px) {
+	.gameContainer {
+		padding: 20px;
+	}
+
+	.gameBoard {
+		width: 250px;
+		height: 250px;
+	}
+
+	.gameCell {
+		font-size: 2.5rem;
+	}
+
+	.gameTitle {
+		font-size: 2rem;
+	}
+}
